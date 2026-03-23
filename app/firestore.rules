@@ -1,0 +1,90 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /users/{userId} {
+      // Basic read access
+      allow read: if request.auth != null && request.auth.uid == userId;
+      
+      // Allow creation of new user documents
+      allow create: if request.auth != null && 
+                      request.auth.uid == userId &&
+                      request.resource.data.totalCoins == 150 &&
+                      request.resource.data.ownedStyles == "forest_valley" &&
+                      request.resource.data.selectedStyle == "forest_valley" &&
+                      request.resource.data.bestScore == 0 &&
+                      request.resource.data.gamesPlayed == 0 &&
+                      request.resource.data.soundEnabled == true &&
+                      request.resource.data.bgmEnabled == true;
+      
+      // Allow updates
+      allow update: if request.auth != null && 
+                      request.auth.uid == userId &&
+                      validateUpdate();
+
+      function validateUpdate() {
+        let incomingData = request.resource.data;
+        let currentData = resource.data;
+        
+        // Allow profile updates (firstName, selectedAvatar)
+        let isValidProfileUpdate = (
+          (!('firstName' in incomingData) || incomingData.firstName is string) &&
+          (!('selectedAvatar' in incomingData) || incomingData.selectedAvatar is number)
+        );
+        
+        // Allow game data updates
+        let isValidGameData = (
+          (!('totalCoins' in incomingData) || incomingData.totalCoins >= 0) &&
+          (!('gamesPlayed' in incomingData) || incomingData.gamesPlayed >= 0) &&
+          (!('bestScore' in incomingData) || incomingData.bestScore >= 0)
+        );
+        
+        // Validate style updates
+        let validStyles = [
+          'forest_valley', 'candy_land', 'space_adventure', 
+          'desert_town', 'enchanted_forest', 'lake_paradise',
+          'ancient_ruins', 'cherry_blossom', 'city_nights',
+          'dragon_castle', 'mountain_village'
+        ];
+        let isValidStyleUpdate = (
+          (!('selectedStyle' in incomingData) || validStyles.hasAny([incomingData.selectedStyle])) &&
+          (!('ownedStyles' in incomingData) || incomingData.ownedStyles.matches('^[a-z_]+(,[a-z_]+)*$'))
+        );
+        
+        // Validate settings and shop transactions
+        let isValidSettings = (
+          (!('soundEnabled' in incomingData) || incomingData.soundEnabled is bool) &&
+          (!('bgmEnabled' in incomingData) || incomingData.bgmEnabled is bool)
+        );
+        
+        // Validate coin transactions for shop purchases
+        let isValidTransaction = (
+          !('totalCoins' in incomingData) || 
+          (incomingData.totalCoins >= 0 && 
+           (currentData.totalCoins - incomingData.totalCoins) <= 20)  // Max transaction amount of 20 coins
+        );
+        
+        return isValidProfileUpdate && isValidGameData && isValidStyleUpdate && 
+               isValidSettings && isValidTransaction;
+      }
+    }
+
+    match /scores/{scoreId} {
+      // Allow reading leaderboard scores
+      allow read: if request.auth != null;
+      
+      // Allow creating new score entries
+      allow create: if request.auth != null &&
+                      request.auth.uid == request.resource.data.userId &&
+                      validateScore();
+
+      function validateScore() {
+        let score = request.resource.data;
+        return score.score is number &&
+               score.score >= 0 &&
+               score.timestamp is number &&
+               score.userId is string &&
+               score.name is string;
+      }
+    }
+  }
+} 

@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- Base coin -->
+    <item android:drawable="@drawable/ic_coin" />
+    
+    <!-- Shine effect -->
+    <item>
+        <shape android:shape="oval">
+            <gradient
+                android:type="sweep"
+                android:centerX="0.33"
+                android:centerY="0.33"
+                android:startColor="#40FFFFFF"
+                android:centerColor="#20FFFFFF"
+                android:endColor="#00FFFFFF" />
+        </shape>
+    </item>
+    
+    <!-- Edge highlight -->
+    <item>
+        <shape android:shape="ring"
+            android:innerRadius="40dp"
+            android:thickness="2dp"
+            android:useLevel="false">
+            <solid android:color="#50FFE278" />
+        </shape>
+    </item>
+</layer-list> 

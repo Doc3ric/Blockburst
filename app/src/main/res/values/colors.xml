@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="black">#FF000000</color>
+    <color name="white">#FFFFFFFF</color>
+    
+    <!-- Theme Colors -->
+    <color name="colorPrimary">#3F51B5</color>
+    <color name="colorPrimaryDark">#303F9F</color>
+    <color name="colorAccent">#FF4081</color>
+    
+    <!-- Home page colors -->
+    <color name="home_background">#0066CC</color>
+    <color name="title_yellow">#FFD700</color>
+    <color name="title_cyan">#00CED1</color>
+    <color name="card_purple">#6A5ACD</color>
+    <color name="button_orange">#FF8C00</color>
+    <color name="button_green">#20B2AA</color>
+    
+    <!-- Game colors -->
+    <color name="game_background">#1A237E</color>
+    <color name="game_background_darker">#0D1642</color>
+    <color name="grid_line">#3949AB</color>
+    <color name="grid_lines">#3949AB</color>  <!-- Alias for backward compatibility -->
+    
+    <!-- Block colors -->
+    <color name="block_yellow">#FFD700</color>
+    <color name="block_yellow_light">#FFE44D</color>
+    <color name="block_yellow_dark">#B39700</color>
+    
+    <color name="block_blue">#4169E1</color>
+    <color name="block_blue_light">#738FE7</color>
+    <color name="block_blue_dark">#1D4BA8</color>
+    
+    <color name="block_orange">#FFA500</color>
+    <color name="block_orange_light">#FFB733</color>
+    <color name="block_orange_dark">#B37300</color>
+    
+    <color name="block_purple">#9932CC</color>
+    <color name="block_purple_light">#B15BD6</color>
+    <color name="block_purple_dark">#6B238E</color>
+    
+    <color name="block_red">#DC143C</color>
+    <color name="block_red_light">#E34363</color>
+    <color name="block_red_dark">#9A0E2A</color>
+    
+    <color name="block_green">#32CD32</color>
+    <color name="block_green_light">#5BD75B</color>
+    <color name="block_green_dark">#238E23</color>
+    
+    <color name="block_cyan">#00CED1</color>
+    <color name="block_cyan_light">#33D7DA</color>
+    <color name="block_cyan_dark">#009092</color>
+    
+    <!-- Icon colors -->
+    <color name="crown_color">#FFD700</color>
+    <color name="crown_shadow">#CC9900</color>
+    
+    <!-- Text Colors -->
+    <color name="score_text">#FFFFFF</color>
+    <color name="score_text_shadow">#80000000</color>
+</resources>

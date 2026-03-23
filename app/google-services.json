@@ -1,0 +1,47 @@
+{
+  "project_info": {
+    "project_number": "1088314271112",
+    "project_id": "blockburst-d5cae",
+    "storage_bucket": "blockburst-d5cae.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:1088314271112:android:acfbe1e20fc133288e463d",
+        "android_client_info": {
+          "package_name": "com.example.blockburst"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "1088314271112-s9hduge5rkic693bsgct9f0dhhmjjl4s.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.example.blockburst",
+            "certificate_hash": "2f061b9da899476e06b287fad08e9dbefd6447bc"
+          }
+        },
+        {
+          "client_id": "1088314271112-orevigcdm4bmmuf6cg2ueeq1gb57ujj7.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCq6uE4uJ4OuJG1s7ZibQK-RiFOsCIaWZQ"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "1088314271112-orevigcdm4bmmuf6cg2ueeq1gb57ujj7.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
